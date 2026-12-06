@@ -16,7 +16,7 @@ about/index.html             소개
 projects/terab/index.html    TeraB 사례
 projects/recordweb/index.html  recordWEB 사례
 projects/comax/index.html    comax 사례
-plan/index.html              제작 계획
+plan/index.html              기획과 설계
 404.html                     없는 페이지
 css/style.css                공통 스타일
 js/main.js                   모바일 메뉴, 목차 활성화
@@ -31,9 +31,9 @@ recordWEB은 실제 UI 구조를 밝은 색상으로 재구성한 HTML을 렌더
 
 TeraB 기술 설명은 `idenn207/terab`의 `prod` 커밋 `68e6ba4fd9d97e97241daf14350fa5b7a8311304`를 기준으로 합니다. 비공개 저장소이며 기존 archived 버전의 기술 구성과 성능 수치는 제거했습니다. 다른 프로젝트의 공개 코드 링크와 상세의 7항목 구조는 유지했습니다.
 
-하단은 기획 설계 자료, recordWEB 제품 이미지, 실제 Code Editor 실행 화면과 게임 표지 그래픽으로 구성했습니다. 게임 표지는 실제 게임 화면이 아닌 플레이 방식의 시각화입니다. 공개 에디터의 화면에는 이 포트폴리오의 `main.js`를 열었습니다. 새 런타임 의존성은 없습니다.
+하단은 기획 설계 자료, recordWEB 제품 이미지, 실제 Code Editor 실행 화면과 게임 표지 그래픽으로 구성했습니다. 공개 에디터의 화면에는 이 포트폴리오의 `main.js`를 열었습니다. 새 런타임 의존성은 없습니다.
 
-`assets/fonts/PretendardVariable.woff2`를 로컬 제공하며 SIL OFL 라이선스는 `Pretendard-LICENSE.txt`에 포함했습니다. Coupin의 민트·스카이 토큰과 옅은 그라데이션, 반투명 머리글, 화면 그림자를 참고했습니다. 본문 16px, 메타 정보 14px, 화면 캡션 13px를 기준으로 합니다. 모션 감소 설정에서는 등장과 이동 효과를 끕니다.
+`assets/fonts/PretendardVariable.woff2`를 로컬 제공하며 SIL OFL 라이선스는 `Pretendard-LICENSE.txt`에 포함했습니다. 민트·스카이 색상과 옅은 그라데이션, 반투명 머리글을 사용합니다. 기획과 설계 페이지에는 Apple·삼성·토스에서 참고한 이미지 배치와 문장 기준을 정리했습니다. 본문 16px, 메타 정보 14px, 화면 캡션 13px를 기준으로 합니다. 모션 감소 설정에서는 등장과 이동 효과를 끕니다.
 
 ## 로컬 실행
 
@@ -53,7 +53,7 @@ python -m http.server 8000
 
 ## 버전 규칙
 
-버전은 `Major.Minor.Patch` 형식이며 변경은 `/plan/`의 변경 기록에도 적습니다. 발견된 버그는 issue로 관리합니다.
+버전은 `Major.Minor.Patch` 형식으로 관리합니다. 변경 내역은 GitHub 커밋과 PR에 기록하고, 발견된 버그는 issue로 관리합니다.
 
 - `Major`: 사이트 전체 구조나 디자인을 바꿀 때
 - `Minor`: 페이지나 절을 추가할 때
