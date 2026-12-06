@@ -2390,12 +2390,13 @@ body {
   text-decoration: none;
   color: var(--text);
   background: linear-gradient(145deg, #edf9f6, #d8eeed);
+  padding-bottom: 28px;
 }
 .artifact-build {
   background: linear-gradient(145deg, #edf3ff, #e7e7fa);
 }
 .artifact-copy {
-  padding: 36px 36px 10px;
+  padding: 36px 36px 28px;
 }
 .artifact-label {
   font-size: 13px;
@@ -2421,29 +2422,26 @@ body {
   color: var(--ink-deep);
 }
 .artifact-media {
-  height: 280px;
-  margin: 28px 28px 0;
+  aspect-ratio: 1384 / 868;
+  height: auto;
+  margin: auto 28px 0;
   overflow: hidden;
-  border-radius: 14px 14px 0 0;
-  box-shadow: 0 16px 38px #10162e18;
-  transform: translateY(10px);
-  transition: transform 0.6s var(--ease-out);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #10162e0d;
 }
 .artifact-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
   display: block;
 }
 .artifact-build .artifact-media {
-  box-shadow: none;
-  margin: 10px 0 0;
-  border-radius: 0;
-  height: 300px;
+  margin: auto 28px 0;
+  border-radius: 12px;
+  height: auto;
 }
 .artifact-build .artifact-media img {
-  object-fit: cover;
+  object-fit: contain;
 }
 .experiment-grid {
   display: grid;
@@ -2456,7 +2454,7 @@ body {
   min-width: 0;
 }
 .experiment-media {
-  height: 240px;
+  aspect-ratio: 16 / 11;
   border-radius: 22px;
   overflow: hidden;
   display: flex;
@@ -2467,12 +2465,13 @@ body {
 }
 .editor-cover {
   background: linear-gradient(145deg, #dcebf0, #c9d9e5);
-  padding: 30px 0 0 24px;
-  align-items: flex-start;
+  padding: 16px;
 }
 .editor-cover img {
-  width: 115%;
-  max-width: none;
+  width: 100%;
+  height: auto;
+  flex: none;
+  display: block;
   border-radius: 8px;
   box-shadow: 0 12px 30px #10162e25;
   transition: transform 0.6s var(--ease-out);
@@ -2564,11 +2563,6 @@ body {
   transform: rotate(12deg) translateX(-8px);
   background: linear-gradient(145deg, #887498, #544661);
 }
-.cover-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 24px 0 0;
-}
 .profile-banner {
   display: flex;
   justify-content: space-between;
@@ -2602,7 +2596,7 @@ body {
 .page-intro + #services {
   padding-top: 0;
 }
-.home main > .profile-banner {
+.home main > #about.profile-banner {
   padding: 44px 48px;
 }
 .page-intro p {
@@ -2647,11 +2641,8 @@ body {
   text-underline-offset: 8px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .artifact:hover .artifact-media {
-    transform: translateY(0);
-  }
   .experiment:hover .editor-cover img {
-    transform: translate(-4px, -4px);
+    transform: translateY(-3px);
   }
   .experiment:hover h3 span {
     transform: translate(2px, -2px);
@@ -2662,20 +2653,16 @@ body {
 }
 @media (max-width: 1000px) {
   .artifact-copy {
-    padding: 28px 24px 10px;
+    padding: 28px 24px 24px;
   }
   .artifact-media {
-    margin: 24px 20px 0;
-    height: 220px;
+    margin-inline: 24px;
   }
   .artifact-build .artifact-media {
-    height: 240px;
+    margin-inline: 24px;
   }
   .experiment-grid {
     gap: 16px;
-  }
-  .experiment-media {
-    height: 190px;
   }
   .playing-card {
     width: 65px;
@@ -2723,16 +2710,7 @@ body {
     gap: 28px;
   }
   .artifact-copy {
-    padding: 28px 24px 8px;
-  }
-  .artifact-media {
-    height: 240px;
-  }
-  .artifact-build .artifact-media {
-    height: 260px;
-  }
-  .experiment-media {
-    height: 260px;
+    padding: 28px 24px 24px;
   }
   .experiment-copy {
     padding: 18px 2px 0;
@@ -2767,7 +2745,7 @@ body {
     width: calc(100% - 40px);
     padding: 48px 0 32px;
   }
-  .home main > .profile-banner {
+  .home main > #about.profile-banner {
     padding: 28px 24px;
   }
   .system-flow {
