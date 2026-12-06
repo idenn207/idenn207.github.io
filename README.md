@@ -11,6 +11,8 @@
 
 ```
 index.html                   홈
+projects/index.html          프로젝트 목록
+about/index.html             소개
 projects/terab/index.html    TeraB 사례
 projects/recordweb/index.html  recordWEB 사례
 projects/comax/index.html    comax 사례
@@ -25,9 +27,11 @@ robots.txt, sitemap.xml      검색 정보
 
 공통 머리글과 바닥글은 각 HTML에 그대로 들어 있습니다. 바꿀 때는 모든 HTML을 함께 고칩니다.
 
-recordWEB과 TeraB 제품 이미지는 실제 화면을 바탕으로 생성·가공했습니다. 채널·계정 정보와 개인 사진을 중립적인 콘텐츠로 교체했고, TeraB는 PC와 Android 기기 조합으로 구성했습니다. 개인정보가 포함된 원본은 배포 파일에 넣지 않습니다. comax는 기존 디자인을 바탕으로 프로젝트 설정과 CLI를 함께 표현한 제품 이미지로 재구성했습니다. 기능과 구현 상태는 각 프로젝트의 코드·문서에 근거해 설명합니다.
+recordWEB은 실제 UI 구조를 밝은 색상으로 재구성한 HTML을 렌더링했습니다. 썸네일에는 이용 가능한 Pexels 실사 사진을 사용하고 채널 정보는 가상의 이름으로 교체했습니다. TeraB와 comax는 실제 화면·기존 설계를 바탕으로 편집한 랜딩용 제품 이미지입니다. 개인정보가 포함된 원본은 배포하지 않습니다. 사진 출처와 편집 방법은 `assets/img/README.md`에 기록했습니다.
 
-생성 결과는 1536×1024 WebP로 제공합니다. 화면의 원본 구조를 참고한 랜딩용 제품 이미지이며, 코드 구현의 근거는 상세의 커밋 고정 링크입니다. 원본 생성 PNG는 별도로 보존하고 배포용 WebP만 포함했습니다.
+TeraB 기술 설명은 `idenn207/terab`의 `prod` 커밋 `68e6ba4fd9d97e97241daf14350fa5b7a8311304`를 기준으로 합니다. 비공개 저장소이며 기존 archived 버전의 기술 구성과 성능 수치는 제거했습니다. 다른 프로젝트의 공개 코드 링크와 상세의 7항목 구조는 유지했습니다.
+
+하단은 기획 설계 자료, recordWEB 제품 이미지, 실제 Code Editor 실행 화면과 게임 표지 그래픽으로 구성했습니다. 게임 표지는 실제 게임 화면이 아닌 플레이 방식의 시각화입니다. 공개 에디터의 화면에는 이 포트폴리오의 `main.js`를 열었습니다. 새 런타임 의존성은 없습니다.
 
 `assets/fonts/PretendardVariable.woff2`를 로컬 제공하며 SIL OFL 라이선스는 `Pretendard-LICENSE.txt`에 포함했습니다. Coupin의 민트·스카이 토큰과 옅은 그라데이션, 반투명 머리글, 화면 그림자를 참고했습니다. 본문 16px, 메타 정보 14px, 화면 캡션 13px를 기준으로 합니다. 모션 감소 설정에서는 등장과 이동 효과를 끕니다.
 

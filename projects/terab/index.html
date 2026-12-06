@@ -77,9 +77,8 @@
         </svg>
       </button>
       <nav id="nav" aria-label="주 메뉴">
-        <a href="/#services" aria-current="page">프로젝트</a
-        ><a href="/#process">개발 과정</a><a href="/#about">소개</a
-        ><a href="/plan/">제작 계획</a
+        <a href="/">홈</a><a href="/projects/">프로젝트</a
+        ><a href="/about/">소개</a
         ><a href="https://github.com/idenn207">GitHub</a>
       </nav>
     </header>
@@ -99,30 +98,21 @@
       </aside>
       <main id="main">
         <header class="case-head">
-          <a class="breadcrumb" href="/#services"
-            ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M19 12H5m6-6-6 6 6 6" /></svg
-            >프로젝트 목록</a
-          >
+          <a class="breadcrumb" href="/projects/">프로젝트 목록</a>
           <h1>TeraB</h1>
-          <p>NAS에서 돌아가는 셀프호스팅 파일 관리 서비스</p>
+          <p>사진과 파일을 함께 보관하는 개인 NAS 서비스</p>
           <dl class="form">
             <div>
               <dt>역할</dt>
-              <dd>기획·설계·개발·배포 · 1인 개발</dd>
+              <dd>기획·설계·웹·서버·앱 · 1인 개발</dd>
             </div>
             <div>
-              <dt>상태</dt>
-              <dd><strong>공개 저장소 보관됨</strong>, 후속은 비공개 개발</dd>
+              <dt>플랫폼</dt>
+              <dd>웹 · Android · Windows</dd>
             </div>
             <div>
-              <dt>저장소</dt>
-              <dd>
-                <a href="https://github.com/idenn207/terab-archived"
-                  >idenn207/terab-archived</a
-                >
-                (브랜치 v0.1)
-              </dd>
+              <dt>기준</dt>
+              <dd>idenn207/terab · prod 브랜치 · 비공개 저장소</dd>
             </div>
           </dl>
         </header>
@@ -130,404 +120,156 @@
         <section id="overview">
           <h2>개요</h2>
           <figure class="shot">
-            <a
-              href="/assets/img/terab-product.webp"
-              aria-label="TeraB 제품 이미지 크게 보기"
+            <a href="/assets/img/terab-product.webp"
               ><img
                 src="/assets/img/terab-product.webp"
                 width="1536"
                 height="1024"
                 fetchpriority="high"
-                alt="TeraB의 주요 기능을 표현한 제품 이미지"
+                alt="TeraB의 PC 사진 보관함과 Android 갤러리를 함께 표현한 제품 이미지"
             /></a>
-            <figcaption>PC의 사진 보관함과 Android 갤러리.</figcaption>
-          </figure>
-          <p class="note">
-            제품 이미지는 비공개로 개발 중인 후속 버전을 바탕으로 구성했습니다.
-            아래 기술 구성과 기능·코드 설명은 공개 저장소 v0.1을 기준으로
-            정리했습니다.
-          </p>
-          <p>
-            브라우저와 Android 앱의 요청을 Nginx가 받아 React 웹과 NestJS API로
-            나눕니다. 메타데이터는 PostgreSQL에, 파일은 S3 호환 MinIO에 두고,
-            뒤쪽 작업은 Redis와 BullMQ 워커가 맡습니다.
-          </p>
-          <figure class="diagram">
-            <svg
-              class="wide"
-              viewBox="0 0 880 306"
-              role="img"
-              aria-label="TeraB 구성도. Browser와 Android App이 Nginx로 들어오고, Nginx는 Web과 API로 연결된다. API는 PostgreSQL, MinIO, Redis를 쓰고 MQ 워커는 Redis를 쓴다."
-            >
-              <defs>
-                <marker
-                  id="a"
-                  viewBox="0 0 8 8"
-                  refX="7"
-                  refY="4"
-                  markerWidth="8"
-                  markerHeight="8"
-                  orient="auto"
-                >
-                  <path d="M0 0L8 4L0 8z" />
-                </marker>
-              </defs>
-              <text class="grp" x="20" y="24">클라이언트</text>
-              <text class="grp" x="235" y="24">서비스</text>
-              <text class="grp" x="710" y="24">저장소</text>
-              <g class="edge" marker-end="url(#a)">
-                <path d="M170 118H202V160H233" />
-                <path d="M170 218H202V176H233" />
-                <path d="M385 160H417V78H448" />
-                <path d="M385 168H448" />
-                <path d="M600 160H655V78H708" />
-                <path d="M600 168H708" />
-                <path d="M600 176H640V260H708" />
-                <path d="M600 276H708" />
-              </g>
-              <g class="node">
-                <rect x="20" y="90" width="150" height="56" />
-                <text x="95" y="124">Browser</text>
-                <rect x="20" y="190" width="150" height="56" />
-                <text x="95" y="224">Android App</text>
-                <rect x="235" y="140" width="150" height="56" />
-                <text x="310" y="163">Nginx</text>
-                <text class="sub" x="310" y="183">리버스 프록시</text>
-                <rect x="450" y="50" width="150" height="56" />
-                <text x="525" y="73">Web</text>
-                <text class="sub" x="525" y="93">React + Vite</text>
-                <rect x="450" y="140" width="150" height="56" />
-                <text x="525" y="163">API</text>
-                <text class="sub" x="525" y="183">NestJS</text>
-                <rect x="450" y="240" width="150" height="56" />
-                <text x="525" y="263">MQ</text>
-                <text class="sub" x="525" y="283">BullMQ Worker</text>
-                <rect x="710" y="50" width="150" height="56" />
-                <text x="785" y="84">PostgreSQL</text>
-                <rect x="710" y="140" width="150" height="56" />
-                <text x="785" y="163">MinIO</text>
-                <text class="sub" x="785" y="183">S3 호환</text>
-                <rect x="710" y="240" width="150" height="56" />
-                <text x="785" y="263">Redis</text>
-                <text class="sub" x="785" y="283">BullMQ 브로커</text>
-              </g>
-            </svg>
-            <svg
-              class="tall"
-              viewBox="0 0 350 496"
-              role="img"
-              aria-label="TeraB 구성도. Browser와 Android App이 Nginx로 들어오고, Nginx는 Web과 API로 연결된다. API는 PostgreSQL, MinIO, Redis를 쓰고 MQ 워커는 Redis를 쓴다."
-            >
-              <defs>
-                <marker
-                  id="b"
-                  viewBox="0 0 8 8"
-                  refX="7"
-                  refY="4"
-                  markerWidth="8"
-                  markerHeight="8"
-                  orient="auto"
-                >
-                  <path d="M0 0L8 4L0 8z" />
-                </marker>
-              </defs>
-              <g class="edge" marker-end="url(#b)">
-                <path d="M85 66V88H150V108" />
-                <path d="M255 66V88H190V108" />
-                <path d="M140 166V188H85V208" />
-                <path d="M200 166V188H255V208" />
-                <path d="M225 266V294H85V318" />
-                <path d="M255 266V318" />
-                <path d="M330 238H342V456H332" />
-                <path d="M160 456H178" />
-              </g>
-              <g class="node">
-                <rect x="10" y="10" width="150" height="56" />
-                <text x="85" y="44">Browser</text>
-                <rect x="180" y="10" width="150" height="56" />
-                <text x="255" y="44">Android App</text>
-                <rect x="95" y="110" width="150" height="56" />
-                <text x="170" y="133">Nginx</text>
-                <text class="sub" x="170" y="153">리버스 프록시</text>
-                <rect x="10" y="210" width="150" height="56" />
-                <text x="85" y="233">Web</text>
-                <text class="sub" x="85" y="253">React + Vite</text>
-                <rect x="180" y="210" width="150" height="56" />
-                <text x="255" y="233">API</text>
-                <text class="sub" x="255" y="253">NestJS</text>
-                <rect x="10" y="320" width="150" height="56" />
-                <text x="85" y="354">PostgreSQL</text>
-                <rect x="180" y="320" width="150" height="56" />
-                <text x="255" y="343">MinIO</text>
-                <text class="sub" x="255" y="363">S3 호환</text>
-                <rect x="10" y="428" width="150" height="56" />
-                <text x="85" y="451">MQ</text>
-                <text class="sub" x="85" y="471">BullMQ Worker</text>
-                <rect x="180" y="428" width="150" height="56" />
-                <text x="255" y="451">Redis</text>
-                <text class="sub" x="255" y="471">BullMQ 브로커</text>
-              </g>
-            </svg>
             <figcaption>
-              <a
-                href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/README.md"
-                >README 구성도</a
-              >를 다시 그렸습니다.
+              PC의 보관함과 모바일 갤러리를 함께 구성한 제품 이미지. 개인 사진과
+              계정 정보는 포함하지 않았습니다.
             </figcaption>
           </figure>
+          <p>
+            NAS에 보관한 원본을 웹과 Android에서 함께 봅니다. 사진은 갤러리로,
+            문서는 폴더로 탐색하고, 소유자는 구성원별 공간과 권한을 관리합니다.
+          </p>
+          <div class="system-flow">
+            <div>
+              <strong>웹 · Android · Windows</strong
+              ><span>React · Kotlin Compose · Tauri</span>
+            </div>
+            <b aria-hidden="true">↓</b>
+            <div>
+              <strong>Go API · 미디어 작업</strong
+              ><span>인증 · 업로드 · 파일 탐색 · 미디어 처리</span>
+            </div>
+            <b aria-hidden="true">↓</b>
+            <div>
+              <strong>NAS 파일 시스템 + PostgreSQL</strong
+              ><span>파일 원본 / 메타데이터 · River 작업 큐</span>
+            </div>
+          </div>
         </section>
-
         <section id="goals">
           <h2>목표</h2>
           <ul>
-            <li>외부 클라우드 없이 NAS에서 파일을 올리고, 공유하고, 지운다.</li>
-            <li>웹과 Android 앱이 같은 API를 쓴다.</li>
-            <li>배포를 Docker Swarm 스택 하나로 묶는다.</li>
             <li>
-              NAS 디스크를 Windows PC의 게임 설치 공간으로 쓸 수 있는지
-              확인한다.
+              원본을 NAS의 일반 폴더에 보관하고 기기마다 중복 저장을 줄입니다.
             </li>
+            <li>모바일 사진과 NAS 파일을 같은 공간에서 찾습니다.</li>
+            <li>소유자 관리 기능과 구성원의 파일 탐색 경험을 구분합니다.</li>
           </ul>
         </section>
-
         <section id="stack">
           <h2>사용 기술</h2>
           <dl class="form">
             <div>
               <dt>서버</dt>
-              <dd>NestJS 11, Drizzle</dd>
+              <dd>Go, PostgreSQL, pgx, River</dd>
             </div>
             <div>
-              <dt>저장</dt>
-              <dd>PostgreSQL 16, MinIO, Redis, BullMQ</dd>
+              <dt>웹</dt>
+              <dd>React, Vite, TanStack Query, OpenAPI 클라이언트</dd>
             </div>
             <div>
-              <dt>화면</dt>
-              <dd>React 19, Vite 8, Tailwind 4, Headless UI</dd>
+              <dt>Android</dt>
+              <dd>Kotlin, Jetpack Compose</dd>
             </div>
             <div>
-              <dt>모바일</dt>
-              <dd>Capacitor Android</dd>
+              <dt>Windows</dt>
+              <dd>Tauri, Rust</dd>
             </div>
             <div>
-              <dt>배포</dt>
-              <dd>Docker Swarm, storage-agent</dd>
+              <dt>미디어</dt>
+              <dd>ffmpeg / ffprobe, 격리된 파서 프로세스</dd>
             </div>
           </dl>
         </section>
-
         <section id="features">
           <h2>주요 기능</h2>
-          <table class="ledger">
-            <thead>
-              <tr>
-                <th scope="col">모듈</th>
-                <th scope="col">기능</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">file, folder</th>
-                <td>파일 업로드와 내려받기, 폴더 관리</td>
-              </tr>
-              <tr>
-                <th scope="row">trash</th>
-                <td>휴지통</td>
-              </tr>
-              <tr>
-                <th scope="row">share</th>
-                <td>공유 권한 DB 스키마까지 작성, API와 화면은 미구현</td>
-              </tr>
-              <tr>
-                <th scope="row">twofa</th>
-                <td>TOTP, 푸시, 백업 코드 2단계 인증</td>
-              </tr>
-              <tr>
-                <th scope="row">invitation</th>
-                <td>초대 기반 가입</td>
-              </tr>
-              <tr>
-                <th scope="row">trusted-device</th>
-                <td>신뢰 기기 관리</td>
-              </tr>
-              <tr>
-                <th scope="row">mount-credential</th>
-                <td>웹에서 마운트 자격증명 발급·회수</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>설계 기록</h3>
-          <table class="ledger">
-            <thead>
-              <tr>
-                <th scope="col">문서</th>
-                <th scope="col">결정</th>
-                <th scope="col">상태</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0001-ts-rest-removal-swagger-migration.md"
-                    >ADR 0001</a
-                  >
-                </th>
-                <td>
-                  ts-rest를 제거하고 Swagger, hey-api, TanStack Query로 전환
-                </td>
-                <td>채택</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0002-twofa-strategy-pattern.md"
-                    >ADR 0002</a
-                  >
-                </th>
-                <td>2단계 인증을 Strategy 패턴으로 구성</td>
-                <td>채택</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0003-storage-sot-nas-filesystem.md"
-                    >ADR 0003</a
-                  >
-                </th>
-                <td>저장소 기준을 NAS 파일시스템으로 이전</td>
-                <td>제안</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0004-iscsi-priority-smb-deferred.md"
-                    >ADR 0004</a
-                  >
-                </th>
-                <td>v1은 iSCSI 우선 통합</td>
-                <td>제안</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0005-sidecar-agent-systemd-only.md"
-                    >ADR 0005</a
-                  >
-                </th>
-                <td>storage-agent를 systemd로만 배포</td>
-                <td>채택</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/adr/0006-admin-api-prefix-and-module.md"
-                    >ADR 0006</a
-                  >
-                </th>
-                <td>
-                  관리자 API를 <code>/admin</code> 경로와 별도 모듈로 분리
-                </td>
-                <td>채택</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <a
-                    href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/docs/design/direction.md"
-                    >디자인 방향 평가</a
-                  >
-                </th>
-                <td>
-                  4개 후보를 5개 기준 25점 만점으로 평가해 Editorial
-                  Minimal(23점) 채택
-                </td>
-                <td>진행 중</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="feature-grid">
+            <article>
+              <h3>사진 보관함</h3>
+              <p>
+                사진과 영상을 타임라인에서 탐색하고 Android에서 자동으로
+                업로드합니다.
+              </p>
+            </article>
+            <article>
+              <h3>파일 탐색</h3>
+              <p>
+                NAS 공간과 폴더를 탐색하고 파일 업로드·다운로드, 미리보기,
+                휴지통 복구를 제공합니다.
+              </p>
+            </article>
+            <article>
+              <h3>구성원 관리</h3>
+              <p>초대와 공간 권한, 용량 요청을 소유자 화면에서 관리합니다.</p>
+            </article>
+            <article>
+              <h3>계정 보호</h3>
+              <p>
+                TOTP와 복구 코드, 패스키, 신뢰 세션 관리로 접근을 제어합니다.
+              </p>
+            </article>
+          </div>
         </section>
-
         <section id="code">
           <h2>코드</h2>
           <p>
-            마운트 자격증명의 비밀값을 파일로 저장하는 코드입니다. 이름에 경로
-            구분자나 <code>..</code>가 있으면 쓰기 전에 거부해 저장 폴더 밖으로
-            나가지 못하게 하고, 파일은 0600, 폴더는 0700 권한으로 만듭니다.
+            라이브러리 루트 경로가 정규화된 절대 경로인지, 허용된 기준 폴더
+            아래인지 검사합니다. 아래는 prod의 경로 검증 함수입니다.
           </p>
           <figure class="code">
-            <figcaption>
-              <span>services/api/src/mount-credential/secret-store.ts</span
-              ><a
-                href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/services/api/src/mount-credential/secret-store.ts#L51-L56"
-                aria-label="services/api/src/mount-credential/secret-store.ts 커밋 고정 링크"
-                >커밋 고정 링크</a
-              >
-            </figcaption>
-            <pre
-              tabindex="0"
-            ><code>  private resolvePath(name: string): string {
-    if (name.includes('/') || name.includes('\\') || name.includes('..')) {
-      throw new ApiException('MOUNT_CREDENTIAL_SECRET_WRITE_FAILED');
+            <figcaption>internal/library/rules.go · prod · 68e6ba4</figcaption>
+            <pre tabindex="0"><code>func ValidateRoot(root, base string) error {
+    if !path.IsAbs(root) || path.Clean(root) != root {
+        return errors.New(&quot;root_path must be a clean absolute path&quot;)
     }
-    return path.join(this.opts.baseDir, name);
-  }</code></pre>
-          </figure>
-          <figure class="code">
-            <figcaption>
-              <span>services/api/src/mount-credential/secret-store.ts</span
-              ><a
-                href="https://github.com/idenn207/terab-archived/blob/31548ecbc13676afd0e98f1bb3fcad946689b55b/services/api/src/mount-credential/secret-store.ts#L30-L40"
-                aria-label="services/api/src/mount-credential/secret-store.ts 커밋 고정 링크"
-                >커밋 고정 링크</a
-              >
-            </figcaption>
-            <pre
-              tabindex="0"
-            ><code>  async write(name: string, value: string): Promise&lt;string&gt; {
-    const filePath = this.resolvePath(name);
-    try {
-      await mkdir(this.opts.baseDir, { recursive: true, mode: SECRET_DIR_MODE });
-      await writeFile(filePath, value, { mode: SECRET_FILE_MODE });
-      return name;
-    } catch (err) {
-      this.logger.error({ err, name, baseDir: this.opts.baseDir }, 'secret-store write failed');
-      throw new ApiException('MOUNT_CREDENTIAL_SECRET_WRITE_FAILED');
+    if !strings.HasPrefix(root, strings.TrimSuffix(base, &quot;/&quot;)+&quot;/&quot;) {
+        return fmt.Errorf(&quot;%w %s&quot;, ErrOutsideBase, base)
     }
-  }</code></pre>
+    return nil
+}</code></pre>
           </figure>
+          <p class="note">
+            저장소는 비공개입니다. 이 페이지는 prod의 구현과 사용 안내를
+            기준으로 정리했습니다.
+          </p>
         </section>
-
         <section id="role">
           <h2>역할</h2>
           <p>
-            1인 개발입니다. 기획 문서와 ADR 작성, API와 웹, Android 앱 구성, NAS
-            배포를 혼자 맡았습니다.
+            사용자 흐름과 권한을 설계하고 Go API, React 웹, Android 앱, Windows
+            클라이언트를 개발했습니다. 업로드와 미디어 처리, NAS 파일 보관
+            구조를 함께 구성했습니다.
           </p>
         </section>
-
         <section id="result">
           <h2>결과</h2>
           <ul>
+            <li>사진 갤러리와 파일 탐색을 웹·모바일 경험으로 연결했습니다.</li>
+            <li>서버는 Go, 모바일은 Kotlin Compose 기반으로 구성했습니다.</li>
             <li>
-              Windows PC에서 NAS iSCSI LUN에 Steam 게임 1종을 설치·실행, 1GbE
-              디스크 읽기 피크 91.8MB/s(첫 실행과 5분 플레이, 1회 관찰)
-            </li>
-            <li>웹에서 마운트 자격증명 발급·회수</li>
-            <li>
-              공개 저장소는 v0.1에서 보관하고, 후속 개발은 비공개로 이어 갑니다.
+              소유자와 구성원 화면을 분리하고 미디어 작업을 서버 요청과
+              분리했습니다.
             </li>
           </ul>
+          <p class="note">
+            Windows 저장소 연동의 실기기 성능 수치는 이 사례에 포함하지
+            않았습니다.
+          </p>
         </section>
       </main>
     </div>
     <section class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">코드와 다른 사례</h2>
+      <h2 id="contact-title">다른 프로젝트</h2>
       <p class="cta">
-        <a class="btn invert" href="https://github.com/idenn207/terab-archived"
-          >TeraB 코드 보기</a
-        >
-        <a class="btn ghost" href="/projects/recordweb/">recordWEB 사례 보기</a>
+        <a class="btn invert" href="/projects/">전체 프로젝트 보기</a>
         <a class="btn ghost" href="/projects/comax/">comax 사례 보기</a>
       </p>
     </section>

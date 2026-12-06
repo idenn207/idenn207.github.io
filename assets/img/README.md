@@ -1,11 +1,22 @@
-# 제품 이미지
+# 제품 이미지와 출처
 
-홈과 프로젝트 상세의 제품 이미지는 실제 UI와 기존 디자인을 바탕으로 재구성한 랜딩용 시각물입니다. 계정·채널 정보, 개인 사진과 비밀값은 사용하지 않습니다. 구현 내용의 근거는 상세에 연결한 저장소 문서와 코드입니다.
+개인 계정·채널·사진·비밀값은 배포 이미지에 포함하지 않습니다. 제품 이미지는 기능을 소개하기 위한 랜딩용 구성입니다.
 
-| 파일                     | 편집 방향                                                                                                                                    |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `recordweb-product.webp` | 녹화 관리 UI를 밝은 민트·스카이 톤으로 구성. 국내 유튜브의 제품 리뷰·데스크 브이로그 썸네일을 참고해 가상의 한글 제목과 촬영 장면으로 재구성 |
-| `terab-product.webp`     | 사진 보관함과 Android 갤러리를 밝은 UI와 은색 기기 조합으로 구성. 개인 사진 대신 풍경 이미지를 사용                                          |
-| `comax-product.webp`     | 프로젝트별 암호화 설정과 CLI를 한 장에 구성. 값은 마스킹하고 밝은 UI와 민트 강조를 사용                                                      |
+- `recordweb-product.webp`: 실제 녹화 관리 UI를 밝은 민트·스카이 톤의 HTML로 재구성하고 브라우저에서 1536×1024로 렌더링. 썸네일은 아래의 실제 사진, 채널명과 상태는 예시 콘텐츠입니다. 생성형 썸네일은 사용하지 않습니다.
+- `terab-product.webp`: 실제 PC·Android 화면을 참고한 편집 이미지. 개인 사진은 풍경으로 교체하고 모바일 기기 프레임을 함께 배치했습니다.
+- `comax-product.webp`: 기존 프로젝트 설정·CLI 설계에 맞춰 재구성한 편집 이미지. 비밀값은 마스킹했습니다.
+- `work-editor.webp`: 공개 Code Editor에서 이 사이트의 main.js를 연 실제 실행 화면(1280×800).
+- `plan-drawing.webp`: 포트폴리오의 초기 화면 설계 자료(1500×722).
+- 게임 표지: HTML/CSS로 포커·덱 빌딩 방식을 표현. 실제 플레이 화면이 아닙니다.
+- `og.png`: 실제 홈 첫 화면을 공유 이미지 비율로 렌더링했습니다.
 
-방식: 참조 이미지 기반 생성·편집. 세 결과 모두 1536×1024이며 원본 생성 PNG를 별도 보존하고 배포에는 품질 94의 WebP를 제공합니다. `og.png`는 실제 페이지를 공유 이미지용 배치로 렌더링한 결과입니다.
+## recordWEB 사진
+
+[Pexels 라이선스](https://www.pexels.com/license/)에 따라 웹 이미지로 편집·사용했습니다. 인물이나 채널의 참여·추천을 뜻하지 않습니다. 파일은 원본을 크롭하여 합성했습니다.
+
+- [alleksana](https://www.pexels.com/photo/white-desk-with-keyboard-and-earbuds-4386357/)
+- [Jess Bailey Designs](https://www.pexels.com/photo/pastel-workspace-with-notebook-and-keyboard-35242188/)
+- [Daniil Komov](https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804003/)
+- [Kübra Arslaner](https://www.pexels.com/photo/a-white-cup-on-wooden-table-in-a-coffee-shop-13662665/)
+- [Jilly Noble](https://www.pexels.com/photo/pink-desk-flat-lay-with-stationery-and-coffee-29765807/)
+- [Ayyeee Ayyeee](https://www.pexels.com/photo/city-skyline-with-ferry-on-river-at-daytime-31556810/)
